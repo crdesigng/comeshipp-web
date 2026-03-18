@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComeShipp - Logistique Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        comeshippBlue: '#1A2B44',
+                        comeshippGold: '#B8860B',
+                        comeshippTransit: '#7C6A35',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(26, 43, 68, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .search-glass {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(15px);
+        }
+        @keyframes radar-pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+        .radar-ring {
+            animation: radar-pulse 2s infinite;
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #1A2B44, #7C6A35, #B8860B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased">
+
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 px-8 py-6 flex justify-between items-center shadow-sm">
+        <a href="#" class="flex items-center group">
+            <img src="logo.png" alt="ComeShipp Logo" class="h-[125px] w-auto object-contain transition-transform group-hover:scale-105">
+        </a>
+
+        <div class="hidden md:flex space-x-8 font-medium text-sm uppercase tracking-widest">
+            <a href="#" class="hover:text-comeshippGold transition">Services</a>
+            <a href="#" class="hover:text-comeshippGold transition">Suivi</a>
+            <a href="#contact" class="hover:text-comeshippGold transition">Contact</a>
+        </div>
+        <button class="bg-comeshippGold text-white px-6 py-2 rounded-full font-bold text-sm uppercase shadow-lg hover:bg-opacity-90 transition">
+            Expédier maintenant
+        </button>
+    </nav>
+
+    <main class="max-w-7xl mx-auto py-20 px-6 text-center">
+        <h2 class="text-6xl font-black mb-6 tracking-tight uppercase">
+            <span class="text-gradient">La logistique connectée</span>
+        </h2>
+        <p class="text-slate-500 text-xl max-w-2xl mx-auto mb-12">
+            Une expertise robuste alliée à une technologie de pointe pour vos envois mondiaux.
+        </p>
+
+        <div class="max-w-3xl mx-auto mb-20">
+            <div class="search-glass p-2 rounded-full shadow-2xl border border-white flex items-center group focus-within:ring-2 ring-comeshippGold transition-all">
+                <input type="text" id="tracking-input" placeholder="Codes: CS-LIVE-OK ou CS-HOLD-404..." class="flex-grow bg-transparent px-8 py-4 outline-none text-comeshippBlue font-bold placeholder:text-slate-400">
+                <button id="track-btn" class="bg-comeshippBlue hover:bg-comeshippGold text-white px-10 py-4 rounded-full font-black uppercase tracking-tighter transition-all shadow-lg active:scale-95">
+                    Tracer
+                </button>
+            </div>
+            <p class="mt-4 text-[10px] text-slate-400 uppercase tracking-[0.2em] font-bold">Localisation satellite en temps réel</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-24 border-y border-slate-200 py-12 bg-white/30 rounded-3xl">
+            <div class="text-center">
+                <div class="text-4xl font-black text-comeshippBlue uppercase">98k<span class="text-comeshippGold">+</span></div>
+                <div class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mt-2">Livraisons</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-black text-comeshippBlue uppercase">142</div>
+                <div class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mt-2">Pays couverts</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-black text-comeshippBlue uppercase">24h</div>
+                <div class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mt-2">Disponibilité</div>
+            </div>
+            <div class="text-center">
+                <div class="text-4xl font-black text-comeshippBlue uppercase">100%</div>
+                <div class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mt-2">Sécurisé</div>
+            </div>
+        </div>
+
+        <div id="tracking-result" class="mb-24" style="display: none;">
+            <div class="glass-card rounded-[2.5rem] overflow-hidden shadow-2xl border border-slate-200">
+                <div class="grid md:grid-cols-3">
+                    <div class="p-10 text-left border-r border-white/10 text-white">
+                        <h4 class="text-comeshippGold font-black uppercase tracking-widest text-xs mb-8">Statut de l'envoi</h4>
+                        <div class="space-y-8">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-3 h-3 mt-1.5 rounded-full bg-comeshippGold"></div>
+                                <div><p class="font-bold text-sm" id="status-title">ANALYSE...</p></div>
+                            </div>
+                            <div class="flex items-start space-x-4">
+                                <div id="status-indicator" class="w-3 h-3 mt-1.5 rounded-full bg-blue-400 animate-pulse shadow-[0_0_15px_#60A5FA]"></div>
+                                <div><p class="font-bold text-sm" id="current-pos">Calcul GPS</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2 bg-slate-900 relative min-h-[400px] flex items-center justify-center overflow-hidden">
+                        <div class="absolute w-20 h-20 border-2 border-comeshippGold/40 rounded-full radar-ring"></div>
+                        <div class="relative z-10 text-center">
+                            <div class="text-6xl mb-4" id="main-emoji">✈️</div>
+                            <div id="badge-container" class="border border-comeshippGold/30 px-4 py-1 rounded-full">
+                                <p id="badge-text" class="text-comeshippGold text-[10px] font-black uppercase">Signal GPS Actif</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="max-w-7xl mx-auto mb-32 px-6">
+            <div class="flex flex-col md:flex-row gap-4 h-[600px] md:h-[450px]">
+                <div class="group relative flex-1 overflow-hidden rounded-[2.5rem] bg-comeshippBlue transition-all duration-700 ease-in-out hover:flex-[2.5] cursor-pointer shadow-2xl">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1570710891163-6d3b5c47248b?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-40 group-hover:opacity-60 group-hover:scale-110 transition-all duration-700"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-comeshippBlue via-comeshippBlue/20 to-transparent"></div>
+                    <div class="relative h-full p-10 flex flex-col justify-end items-start text-left">
+                        <div class="mb-4 w-12 h-12 rounded-full bg-comeshippGold/20 backdrop-blur-md flex items-center justify-center text-2xl border border-comeshippGold/30">✈️</div>
+                        <h3 class="text-3xl font-black text-white uppercase italic tracking-tighter mb-2">Fret Aérien</h3>
+                        <div class="max-h-0 opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-700 overflow-hidden">
+                            <p class="text-slate-200 text-sm leading-relaxed max-w-xs mb-6 font-medium">Priorité absolue pour vos marchandises critiques.</p>
+                            <span class="text-comeshippGold font-black text-[10px] tracking-[0.3em] uppercase underline underline-offset-8">Réserver un vol</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative flex-1 overflow-hidden rounded-[2.5rem] bg-comeshippBlue transition-all duration-700 ease-in-out hover:flex-[2.5] cursor-pointer shadow-2xl">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-60 group-hover:opacity-80 group-hover:scale-110 transition-all duration-700"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-comeshippBlue via-comeshippBlue/30 to-transparent"></div>
+                    <div class="relative h-full p-10 flex flex-col justify-end items-start text-left">
+                        <div class="mb-4 w-12 h-12 rounded-full bg-comeshippGold/20 backdrop-blur-md flex items-center justify-center text-2xl border border-comeshippGold/30">🚢</div>
+                        <h3 class="text-3xl font-black text-white uppercase italic tracking-tighter mb-2">Fret Maritime</h3>
+                        <div class="max-h-0 opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-700 overflow-hidden">
+                            <p class="text-slate-200 text-sm leading-relaxed max-w-xs mb-6 font-medium">Capacité massive pour vos exports mondiaux.</p>
+                            <span class="text-comeshippGold font-black text-[10px] tracking-[0.3em] uppercase underline underline-offset-8">Planifier un départ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative flex-1 overflow-hidden rounded-[2.5rem] bg-comeshippBlue transition-all duration-700 ease-in-out hover:flex-[2.5] cursor-pointer shadow-2xl">
+                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&q=80')] bg-cover bg-center opacity-40 group-hover:opacity-60 group-hover:scale-110 transition-all duration-700"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-comeshippBlue via-comeshippBlue/20 to-transparent"></div>
+                    <div class="relative h-full p-10 flex flex-col justify-end items-start text-left">
+                        <div class="mb-4 w-12 h-12 rounded-full bg-comeshippGold/20 backdrop-blur-md flex items-center justify-center text-2xl border border-comeshippGold/30">🚛</div>
+                        <h3 class="text-3xl font-black text-white uppercase italic tracking-tighter mb-2">Transport Routier</h3>
+                        <div class="max-h-0 opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-700 overflow-hidden">
+                            <p class="text-slate-200 text-sm leading-relaxed max-w-xs mb-6 font-medium">Distribution porte-à-porte directe et sécurisée.</p>
+                            <span class="text-comeshippGold font-black text-[10px] tracking-[0.3em] uppercase underline underline-offset-8">Gérer l'itinéraire</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-comeshippBlue text-white pt-20 pb-10 px-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-2 text-left">
+                <img src="logo.png" alt="ComeShipp Logo" class="h-10 w-auto mb-6 brightness-0 invert opacity-80">
+                <p class="text-slate-400 max-w-sm">Expert mondial en logistique connectée. Une fiabilité sans faille grâce à la technologie satellite.</p>
+            </div>
+            <div class="text-left">
+                <h5 class="font-bold uppercase text-comeshippGold mb-6 tracking-widest text-[11px]">Navigation</h5>
+                <ul class="space-y-4 text-slate-300 text-sm italic">
+                    <li><a href="#" class="hover:text-comeshippGold transition">Nos Services</a></li>
+                    <li><a href="#" class="hover:text-comeshippGold transition">Suivi Colis</a></li>
+                </ul>
+            </div>
+            <div class="text-left font-bold text-slate-400 text-sm italic">
+                <h5 class="font-bold uppercase text-comeshippGold mb-6 tracking-widest text-[11px] not-italic">Réseaux</h5>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-xl hover:text-comeshippGold transition"><i class="fa-brands fa-linkedin"></i></a>
+                    <a href="#" class="text-xl hover:text-comeshippGold transition"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" class="text-xl hover:text-comeshippGold transition"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <p class="text-center text-[10px] text-slate-500 font-bold uppercase tracking-[0.2em]">© 2026 COMESHIPP LOGISTICS. TOUS DROITS RÉSERVÉS.</p>
+    </footer>
+
+    <script>
+        const trackBtn = document.getElementById('track-btn');
+        const trackingInput = document.getElementById('tracking-input');
+        const trackingResult = document.getElementById('tracking-result');
+        const statusTitle = document.getElementById('status-title');
+
+        trackBtn.addEventListener('click', () => {
+            if(!trackingInput.value) return;
+            trackBtn.innerText = "...";
+            setTimeout(() => {
+                trackingResult.style.display = 'block';
+                statusTitle.innerText = "EN TRANSIT ✈️";
+                trackBtn.innerText = "Tracer";
+                trackingResult.scrollIntoView({ behavior: 'smooth' });
+            }, 800);
+        });
+    </script>
+</body>
+</html>
